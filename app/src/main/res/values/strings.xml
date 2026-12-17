@@ -1,0 +1,162 @@
+<resources>
+    <string name="app_name">Dry All Master</string>
+    <string name="brand_name">Dry All</string>
+    <string name="brand_subtitle_tag">Full Range of HVAC&amp;R Line Products</string>
+    <string name="brand_website">www.dryall.net</string>
+    <string name="home_heading">REFRIGERATION MASTER CHALLENGE</string>
+    <string name="home_subtitle">How well do you know your refrigeration system?</string>
+    <string name="home_tagline">KNOW THE CYCLE. KNOW THE COMPONENTS. MASTER REFRIGERATION WITH DRY ALL.</string>
+    <string name="home_badge_simulation">INTERACTIVE HVACR SIMULATOR</string>
+    <string name="home_settings_desc">Open game settings</string>
+    <string name="home_reference_desc">View complete refrigeration circuit</string>
+    <string name="home_reference_label">Circuit Guide</string>
+    <string name="home_active_config_prefix">Config:</string>
+
+    <string name="game1_eyebrow">GAME 01 • ACCESSORY CHALLENGE</string>
+    <string name="game1_title">Complete the Refrigeration Cycle</string>
+    <string name="game1_desc">Core components are piped into the official Dry All template. Drag and install the missing Dry All protection and line accessories into their exact positions.</string>
+    <string name="game1_meta_components">%1$d components</string>
+    <string name="game1_meta_points">+10 pts each</string>
+    <string name="game1_start_button">Start Game 1</string>
+    <string name="game1_short_title">Complete the Cycle</string>
+
+    <string name="game2_eyebrow">GAME 02 • SYSTEM ARCHITECT</string>
+    <string name="game2_title">Build Your Refrigeration System</string>
+    <string name="game2_desc">Start from a blank drafting sheet. Place every core component and accessory, then route color-coded refrigerant and oil piping to finish the circuit.</string>
+    <string name="game2_meta_components">%1$d parts + %2$d pipes</string>
+    <string name="game2_meta_points">+20 bonus</string>
+    <string name="game2_start_button">Start Game 2</string>
+    <string name="game2_short_title">Build Your System</string>
+
+    <string name="hud_score_label">SCORE</string>
+    <string name="hud_time_label">TIME</string>
+    <string name="hud_correct_label">OK</string>
+    <string name="hud_wrong_label">ERR</string>
+    <string name="hud_placed_label">PLACED</string>
+    <string name="hud_pipes_label">PIPES</string>
+    <string name="hud_back_desc">Return to home</string>
+    <string name="hud_pause_desc">Pause game</string>
+    <string name="hud_resume_desc">Resume game</string>
+    <string name="hud_restart_desc">Restart game</string>
+    <string name="hud_fullscreen_desc">Toggle full screen</string>
+    <string name="hud_sound_desc">Toggle sound</string>
+    <string name="hud_settings_desc">Game settings</string>
+    <string name="hud_hint_desc">Highlight a hint</string>
+    <string name="hud_reset_view_desc">Reset canvas zoom and position</string>
+    <string name="hud_legend_desc">Toggle pipe legend</string>
+
+    <string name="tray_missing_products">Missing Dry All Products</string>
+    <string name="tray_component_bank">Component Bank</string>
+    <string name="tray_pipe_routing">Refrigerant &amp; Oil Piping</string>
+    <string name="tray_drag_instruction">Drag to a slot, or tap a part then tap a slot</string>
+    <string name="tray_selected_instruction">Selected: %1$s — tap a matching slot</string>
+    <string name="tray_pipe_instruction">Select a line type, then tap source &amp; target components</string>
+    <string name="tray_pipe_source_selected">From %1$s — tap the downstream component</string>
+    <string name="tray_all_placed">All components installed!</string>
+    <string name="tray_all_piped">All lines connected!</string>
+
+    <string name="phase_components">1. Place Parts</string>
+    <string name="phase_piping">2. Connect Pipes</string>
+    <string name="phase_piping_unlocked">All components installed! Now connect the color-coded refrigeration piping.</string>
+
+    <string name="line_type_discharge_gas">HIGH PRESSURE GAS</string>
+    <string name="line_type_discharge_short">HP Gas</string>
+    <string name="line_type_hp_liquid">HIGH PRESSURE LIQUID</string>
+    <string name="line_type_hp_liquid_short">HP Liquid</string>
+    <string name="line_type_lp_liquid">LOW PRESSURE LIQUID</string>
+    <string name="line_type_lp_liquid_short">LP Liquid</string>
+    <string name="line_type_suction_gas">LOW PRESSURE GAS</string>
+    <string name="line_type_suction_short">LP Gas</string>
+    <string name="line_type_oil_return">OIL</string>
+    <string name="line_type_oil_short">Oil</string>
+
+    <string name="zone_high_pressure">HIGH-PRESSURE SIDE</string>
+    <string name="zone_low_pressure">LOW-PRESSURE SIDE</string>
+    <string name="zone_oil_mgmt">OIL MANAGEMENT</string>
+
+    <string name="feedback_correct_place">Correct! %1$s snapped into place (+10 pts).</string>
+    <string name="feedback_wrong_place">%1$s does not belong at %2$s. Returned to bank.</string>
+    <string name="feedback_wrong_place_expert">Incorrect position for %1$s. Returned to bank.</string>
+    <string name="feedback_correct_pipe">Connected: %1$s → %2$s (+10 pts).</string>
+    <string name="feedback_wrong_pipe_type">Right path, wrong line type! Expected %1$s (-5 pts).</string>
+    <string name="feedback_wrong_pipe_type_expert">Incorrect refrigerant line type (-5 pts).</string>
+    <string name="feedback_wrong_pipe_route">No direct line from %1$s to %2$s (-5 pts).</string>
+    <string name="feedback_pipe_exists">That pipe connection is already completed.</string>
+    <string name="feedback_pipe_same">Select a different downstream component.</string>
+    <string name="feedback_bonus_unlocked">Full circuit complete! +20 bonus points awarded.</string>
+    <string name="feedback_hint_shown">Hint: %1$s</string>
+    <string name="feedback_preinstalled">Core component (pre-installed).</string>
+
+    <string name="popup_installed_badge">CORRECTLY INSTALLED • +10 PTS</string>
+    <string name="popup_info_badge">COMPONENT SPECIFICATION</string>
+    <string name="popup_function_label">FUNCTION</string>
+    <string name="popup_installation_label">INSTALLATION</string>
+    <string name="popup_importance_label">IMPORTANCE</string>
+    <string name="popup_continue">Continue</string>
+
+    <string name="pause_title">Simulation Paused</string>
+    <string name="pause_subtitle">Timer is halted. Adjust settings or resume when ready.</string>
+    <string name="pause_resume">Resume Game</string>
+    <string name="pause_restart">Restart</string>
+    <string name="pause_settings">Settings</string>
+    <string name="pause_exit">Exit to Home</string>
+
+    <string name="settings_title">Game Settings &amp; Circuit Config</string>
+    <string name="settings_difficulty">Difficulty Mode</string>
+    <string name="settings_beginner">Beginner</string>
+    <string name="settings_beginner_desc">Shows slot labels, line-zone cues, and an on-demand hint tool.</string>
+    <string name="settings_expert">Expert</string>
+    <string name="settings_expert_desc">Minimal blank slots with no hints or expected-line spoilers.</string>
+    <string name="settings_timer">Countdown Timer</string>
+    <string name="settings_timer_seconds">%1$d sec</string>
+    <string name="settings_sound">Sound Effects</string>
+    <string name="settings_sound_desc">Play tactile chimes for placements, piping, and completion.</string>
+    <string name="settings_fullscreen">Full-Screen Workspace</string>
+    <string name="settings_fullscreen_desc">Hide Android system bars during gameplay.</string>
+    <string name="settings_admin_section">System Design (Administrator)</string>
+    <string name="settings_coax_label">Coaxial Heat Exchanger Role</string>
+    <string name="settings_coax_additional">Additional Heat Exchanger (Subcooler / SLHX)</string>
+    <string name="settings_coax_additional_desc">Keeps the separate Evaporator and adds the Coaxial Heat Exchanger as a supplementary heat-exchange stage.</string>
+    <string name="settings_coax_evaporator">Configured as the Evaporator (Official Template)</string>
+    <string name="settings_coax_evaporator_desc">Replaces the standalone Evaporator with the Coaxial Heat Exchanger (water-chiller design) so it is not duplicated.</string>
+    <string name="settings_popups">Educational Popups</string>
+    <string name="settings_popups_desc">Display a component guide card on each correct placement (pauses timer).</string>
+    <string name="settings_done">Done</string>
+
+    <string name="complete_congrats">CONGRATULATIONS!</string>
+    <string name="complete_subtitle_win">You have successfully completed the refrigeration circuit.</string>
+    <string name="complete_timeout">TIME\'S UP!</string>
+    <string name="complete_subtitle_timeout">The countdown expired before the full circuit was finished.</string>
+    <string name="complete_total_score">Total Score</string>
+    <string name="complete_time_taken">Time Taken</string>
+    <string name="complete_correct">Correct</string>
+    <string name="complete_incorrect">Incorrect</string>
+    <string name="complete_accuracy">Accuracy</string>
+    <string name="complete_bonus_note">Includes +20 circuit completion bonus</string>
+    <string name="complete_remaining_title">Remaining Components (%1$d)</string>
+    <string name="complete_remaining_pipes_title">Remaining Pipe Connections (%1$d)</string>
+    <string name="complete_play_again">Play Again</string>
+    <string name="complete_view_circuit">View Correct Refrigeration Circuit</string>
+    <string name="complete_home">Home</string>
+    <string name="complete_compare_title">Design Comparison</string>
+    <string name="complete_tab_correct">Correct Circuit</string>
+    <string name="complete_tab_yours">Your Design</string>
+
+    <string name="ref_title">Correct Refrigeration Circuit</string>
+    <string name="ref_subtitle">Tap any component to inspect its function and installation position.</string>
+    <string name="ref_flow_active">Animated refrigerant flow active</string>
+
+    <string name="pipe_undo_source">Cancel</string>
+    <string name="pipe_hint_button">Hint</string>
+    <string name="inspect_circuit_banner">System Running — Tap any component to inspect, or open Summary.</string>
+    <string name="inspect_open_summary">View Summary</string>
+    <string name="slot_empty_label">DROP HERE</string>
+    <string name="slot_locked_tag">CORE</string>
+    <string name="slot_dryall_tag">DRY ALL</string>
+    <string name="config_chip_additional">Coax: Heat Exchanger</string>
+    <string name="config_chip_evaporator">Coax: Evaporator</string>
+    <string name="hero_image_desc">Official Dry All refrigeration cycle template diagram with color-coded piping and components</string>
+    <string name="game1_image_desc">Preview of the Dry All refrigeration cycle template with missing accessory drop slots</string>
+    <string name="game2_image_desc">Preview of the blank Dry All system blueprint with modular components and five-color piping</string>
+    <string name="error_attempts_deduction">-5 pts per wrong pipe</string>
+</resources>

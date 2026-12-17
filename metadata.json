@@ -1,0 +1,6 @@
+{
+  "name": "Dry All Master",
+  "description": "Interactive DRY ALL HVACR refrigeration cycle educational game. Complete missing components or build and pipe a full refrigeration circuit from scratch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
