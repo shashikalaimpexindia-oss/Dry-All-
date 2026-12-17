@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.AccountTree
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Architecture
+import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.OpenInFull
@@ -94,6 +95,7 @@ import com.example.model.GameSettings
 import com.example.ui.components.ComponentIllustration
 import com.example.ui.components.DryAllLogo
 import com.example.ui.components.PipeLegendStrip
+import com.example.ui.components.RefrigerationIntroCard
 import com.example.ui.theme.DryAllForest
 import com.example.ui.theme.DryAllGreen
 import com.example.ui.theme.DryAllGreenArrow
@@ -117,6 +119,7 @@ fun HomeScreen(
     settings: GameSettings,
     onStartGame1: () -> Unit,
     onStartGame2: () -> Unit,
+    onStartLevel3: () -> Unit,
     onOpenReference: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
@@ -242,6 +245,9 @@ fun HomeScreen(
                             onOpenSettings = onOpenSettings
                         )
 
+                        // Beginner-friendly Refrigeration Cycle Introduction
+                        RefrigerationIntroCard(isWide = isWide)
+
                         // Two Large Game Selection Cards
                         if (isWide) {
                             Row(
@@ -309,6 +315,12 @@ fun HomeScreen(
                                 )
                             }
                         }
+
+                        // Featured Expert Level 3 Troubleshooting Challenge Card
+                        ExpertLevel3Card(
+                            isWide = isWide,
+                            onStart = onStartLevel3
+                        )
 
                         // Official Refrigerant & Oil Line Legend Card
                         Surface(
@@ -944,7 +956,222 @@ private fun BoxScope.Game2PreviewBanner() {
         ) {
             MiniProductTile(type = ComponentType.COMPRESSOR, label = "Compressor")
             MiniProductTile(type = ComponentType.CONDENSER, label = "Condenser")
-            MiniProductTile(type = ComponentType.COAXIAL_HEAT_EXCHANGER, label = "Coaxial HX")
+            MiniProductTile(type = ComponentType.EXPANSION_VALVE, label = "Exp. Valve")
+            MiniProductTile(type = ComponentType.REFRIGERANT_RECEIVER, label = "Receiver")
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ExpertLevel3Card(
+    isWide: Boolean,
+    onStart: () -> Unit
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.6.dp, DryAllGreen.copy(alpha = 0.55f)),
+        shadowElevation = 4.dp
+    ) {
+        val copyContent: @Composable (Modifier) -> Unit = { mod ->
+            Column(
+                modifier = mod.padding(if (isWide) 22.dp else 18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = DryAllForest
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Build,
+                                contentDescription = null,
+                                tint = DryAllGreenArrow,
+                                modifier = Modifier.size(13.dp)
+                            )
+                            Text(
+                                text = stringResource(R.string.level3_eyebrow),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.7.sp
+                                ),
+                                color = Color.White
+                            )
+                        }
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = DryAllGreenArrow
+                    ) {
+                        Text(
+                            text = stringResource(R.string.level3_badge_new),
+                            fontFamily = JetBrainsMonoFamily,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 10.sp,
+                            color = DryAllForest,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+                Text(
+                    text = stringResource(R.string.level3_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = DryAllForest
+                )
+                Text(
+                    text = stringResource(R.string.level3_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    ) {
+                        Text(
+                            text = stringResource(R.string.level3_meta_rounds),
+                            fontFamily = JetBrainsMonoFamily,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        Text(
+                            text = stringResource(R.string.level3_meta_points),
+                            fontFamily = JetBrainsMonoFamily,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+                }
+                Spacer(Modifier.height(2.dp))
+                Button(
+                    onClick = onStart,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .testTag("start_level3_button"),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = DryAllGreen)
+                ) {
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.level3_start_button),
+                        style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+
+        if (isWide) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(0.95f)
+                        .fillMaxHeight()
+                ) {
+                    Level3PreviewBanner()
+                }
+                copyContent(Modifier.weight(1.05f))
+            }
+        } else {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(152.dp)
+                ) {
+                    Level3PreviewBanner()
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                copyContent(Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+@Composable
+private fun BoxScope.Level3PreviewBanner() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Brush.linearGradient(listOf(DryAllGreenDark, DryAllGreen, DryAllForest)))
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val midY = size.height * 0.56f
+            val pad = 16.dp.toPx()
+            drawLine(
+                color = PipeOutlineInk.copy(alpha = 0.7f),
+                start = Offset(pad, midY),
+                end = Offset(size.width - pad, midY),
+                strokeWidth = 7.dp.toPx()
+            )
+            drawLine(
+                color = DryAllGreenArrow,
+                start = Offset(pad, midY),
+                end = Offset(size.width - pad, midY),
+                strokeWidth = 4.dp.toPx()
+            )
+        }
+        Surface(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(12.dp),
+            shape = RoundedCornerShape(8.dp),
+            color = Color.White.copy(alpha = 0.16f),
+            border = BorderStroke(1.dp, DryAllGreenArrow.copy(alpha = 0.55f))
+        ) {
+            Text(
+                text = "STRAIGHT-LINE CIRCUIT  •  HP → LP",
+                fontFamily = JetBrainsMonoFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 9.sp,
+                color = Color.White,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+            )
+        }
+        Row(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .fillMaxWidth()
+                .padding(start = 10.dp, end = 10.dp, top = 26.dp, bottom = 10.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            MiniProductTile(type = ComponentType.LIQUID_LINE_FILTER_DRIER, label = "Filter Drier")
+            MiniProductTile(type = ComponentType.SUCTION_ACCUMULATOR, label = "Accumulator")
+            MiniProductTile(type = ComponentType.OIL_SEPARATOR, label = "Oil Sep.")
             MiniProductTile(type = ComponentType.REFRIGERANT_RECEIVER, label = "Receiver")
         }
     }

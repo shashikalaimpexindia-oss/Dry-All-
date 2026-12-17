@@ -55,7 +55,8 @@ data class SnapBackAnimation(
     val component: ComponentType,
     val fromWindowPos: Offset,
     val toWindowPos: Offset,
-    val isRejection: Boolean
+    val isRejection: Boolean,
+    val labelOverride: String? = null
 )
 
 @Stable
@@ -64,6 +65,8 @@ class DragDropController {
     private val slotBounds = mutableMapOf<String, Rect>()
 
     var draggingComponent by mutableStateOf<ComponentType?>(null)
+        private set
+    var draggingLabelOverride by mutableStateOf<String?>(null)
         private set
     var dragOriginWindow by mutableStateOf(Offset.Zero)
         private set
@@ -84,9 +87,10 @@ class DragDropController {
         slotBounds.clear()
     }
 
-    fun startDrag(component: ComponentType, startWindowPos: Offset) {
+    fun startDrag(component: ComponentType, startWindowPos: Offset, labelOverride: String? = null) {
         snapBack = null
         draggingComponent = component
+        draggingLabelOverride = labelOverride
         dragOriginWindow = startWindowPos
         dragCurrentWindow = startWindowPos
         hoveredSlotId = findHoveredSlot(startWindowPos, tolerancePx = 38f)
@@ -100,40 +104,45 @@ class DragDropController {
 
     fun endDrag(onAttemptDrop: (ComponentType, String) -> Boolean) {
         val comp = draggingComponent ?: return
+        val label = draggingLabelOverride
         val dropPos = dragCurrentWindow
         val origin = dragOriginWindow
         val targetSlot = hoveredSlotId
 
         draggingComponent = null
+        draggingLabelOverride = null
         hoveredSlotId = null
 
         if (targetSlot != null) {
             val accepted = onAttemptDrop(comp, targetSlot)
             if (!accepted) {
-                triggerSnapBack(comp, dropPos, origin, isRejection = true)
+                triggerSnapBack(comp, dropPos, origin, isRejection = true, labelOverride = label)
             }
         } else {
-            triggerSnapBack(comp, dropPos, origin, isRejection = false)
+            triggerSnapBack(comp, dropPos, origin, isRejection = false, labelOverride = label)
         }
     }
 
     fun cancelDrag() {
         val comp = draggingComponent ?: return
+        val label = draggingLabelOverride
         val dropPos = dragCurrentWindow
         val origin = dragOriginWindow
         draggingComponent = null
+        draggingLabelOverride = null
         hoveredSlotId = null
-        triggerSnapBack(comp, dropPos, origin, isRejection = false)
+        triggerSnapBack(comp, dropPos, origin, isRejection = false, labelOverride = label)
     }
 
     private fun triggerSnapBack(
         comp: ComponentType,
         from: Offset,
         to: Offset,
-        isRejection: Boolean
+        isRejection: Boolean,
+        labelOverride: String? = null
     ) {
         snapCounter += 1L
-        snapBack = SnapBackAnimation(snapCounter, comp, from, to, isRejection)
+        snapBack = SnapBackAnimation(snapCounter, comp, from, to, isRejection, labelOverride)
     }
 
     fun clearSnapBack(id: Long) {
@@ -174,7 +183,8 @@ fun Modifier.draggableFromTray(
     coordinatesProvider: () -> LayoutCoordinates?,
     controller: DragDropController,
     onTap: () -> Unit,
-    onAttemptDrop: (ComponentType, String) -> Boolean
+    onAttemptDrop: (ComponentType, String) -> Boolean,
+    labelOverride: String? = null
 ): Modifier {
     val haptic = LocalHapticFeedback.current
     val tolerancePx = with(LocalDensity.current) { 26.dp.toPx() }
@@ -202,7 +212,7 @@ fun Modifier.draggableFromTray(
                 if (dragStarted || cancelledByScroll) return
                 dragStarted = true
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                controller.startDrag(component, toWindow(latestLocalPos))
+                controller.startDrag(component, toWindow(latestLocalPos), labelOverride = labelOverride)
             }
 
             val holdThresholdMs = 190L
@@ -300,6 +310,7 @@ fun DragGhostOverlay(
                 component = activeComp,
                 isError = false,
                 isHoveringTarget = controller.hoveredSlotId != null,
+                labelOverride = controller.draggingLabelOverride,
                 modifier = Modifier
                     .offset {
                         IntOffset(
@@ -336,6 +347,7 @@ fun DragGhostOverlay(
                 component = snap.component,
                 isError = snap.isRejection && t < 0.7f,
                 isHoveringTarget = false,
+                labelOverride = snap.labelOverride,
                 modifier = Modifier
                     .offset {
                         IntOffset(
@@ -360,7 +372,8 @@ private fun GhostComponentCard(
     component: ComponentType,
     isError: Boolean,
     isHoveringTarget: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    labelOverride: String? = null
 ) {
     val borderColor = when {
         isError -> StatusError
@@ -386,7 +399,7 @@ private fun GhostComponentCard(
                 modifier = Modifier.size(54.dp)
             )
             Text(
-                text = component.shortName,
+                text = labelOverride ?: component.shortName,
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,

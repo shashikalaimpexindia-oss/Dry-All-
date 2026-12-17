@@ -125,7 +125,7 @@ fun CircuitReferenceScreen(
                 FilterChip(
                     selected = settings.circuitConfig.coaxialRole == CoaxialRole.EVAPORATOR,
                     onClick = { onCoaxialRoleChange(CoaxialRole.EVAPORATOR) },
-                    label = { Text("Coax: Evaporator", fontSize = 11.sp) },
+                    label = { Text("Standard Layout", fontSize = 11.sp) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = DryAllGreen,
                         selectedLabelColor = Color.White
@@ -135,7 +135,7 @@ fun CircuitReferenceScreen(
                 FilterChip(
                     selected = settings.circuitConfig.coaxialRole == CoaxialRole.ADDITIONAL_SUBCOOLER,
                     onClick = { onCoaxialRoleChange(CoaxialRole.ADDITIONAL_SUBCOOLER) },
-                    label = { Text("Coax: Subcooler", fontSize = 11.sp) },
+                    label = { Text("Subcooler Layout", fontSize = 11.sp) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = DryAllGreen,
                         selectedLabelColor = Color.White

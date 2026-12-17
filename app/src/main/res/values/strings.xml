@@ -28,6 +28,34 @@
     <string name="game2_start_button">Start Game 2</string>
     <string name="game2_short_title">Build Your System</string>
 
+    <string name="intro_badge">BEGINNER GUIDE</string>
+    <string name="intro_heading">WHAT IS A REFRIGERATION CYCLE?</string>
+    <string name="intro_body">A refrigeration cycle moves heat out of a space to keep it cool by continuously circulating a special fluid called refrigerant. A basic vapour-compression refrigeration cycle uses four main components connected in a closed loop:</string>
+    <string name="intro_flow_label">REFRIGERANT FLOW DIRECTION</string>
+    <string name="intro_hide">Hide</string>
+    <string name="intro_show">Show</string>
+
+    <string name="level3_eyebrow">EXPERT LEVEL 3 • TROUBLESHOOTING</string>
+    <string name="level3_badge_new">NEW</string>
+    <string name="level3_title">Refrigeration System Troubleshooting Challenge</string>
+    <string name="level3_short_title">Expert Level 3</string>
+    <string name="level3_desc">Diagnose four real-world refrigeration problems, choose the right Dry All product, and place it into the clean straight-line circuit to auto-connect piping.</string>
+    <string name="level3_meta_rounds">4 rounds • 4 products</string>
+    <string name="level3_meta_points">1,000 pts max</string>
+    <string name="level3_start_button">Start Level 3</string>
+    <string name="level3_next_round">Next Round</string>
+    <string name="level3_view_results">View Final Results</string>
+    <string name="level3_results_complete">EXPERT LEVEL 3 COMPLETE!</string>
+    <string name="level3_results_col_param">PERFORMANCE PARAMETER</string>
+    <string name="level3_results_col_result">RESULT</string>
+    <string name="level3_results_round_breakdown">ROUND-BY-ROUND SUMMARY</string>
+    <string name="level3_results_circuit_title">COMPLETE ASSEMBLED CIRCUIT (ALL 4 DRY ALL PRODUCTS)</string>
+    <string name="level3_results_review_title">Mistake Review (%1$d)</string>
+    <string name="level3_results_perfect_title">Flawless — 0 Incorrect Attempts!</string>
+    <string name="level3_results_perfect_desc">You diagnosed every refrigeration problem accurately and installed each Dry All product in its exact piping position.</string>
+    <string name="level3_results_play_again">Play Level 3 Again</string>
+    <string name="level3_results_back_home">Back to Home</string>
+
     <string name="hud_score_label">SCORE</string>
     <string name="hud_time_label">TIME</string>
     <string name="hud_correct_label">OK</string>
@@ -153,8 +181,8 @@
     <string name="slot_empty_label">DROP HERE</string>
     <string name="slot_locked_tag">CORE</string>
     <string name="slot_dryall_tag">DRY ALL</string>
-    <string name="config_chip_additional">Coax: Heat Exchanger</string>
-    <string name="config_chip_evaporator">Coax: Evaporator</string>
+    <string name="config_chip_additional">Subcooler Layout</string>
+    <string name="config_chip_evaporator">Standard Layout</string>
     <string name="hero_image_desc">Official Dry All refrigeration cycle template diagram with color-coded piping and components</string>
     <string name="game1_image_desc">Preview of the Dry All refrigeration cycle template with missing accessory drop slots</string>
     <string name="game2_image_desc">Preview of the blank Dry All system blueprint with modular components and five-color piping</string>
